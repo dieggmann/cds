@@ -50,6 +50,7 @@
         border-bottom: 1px solid #374151;
         padding: 10px 4px;
         margin: 0;
+        font-family: inherit;
         font-size: 1rem;
         cursor: pointer;
       }
@@ -108,18 +109,23 @@
         font-size: 0.85rem;
         color: #9ca3af;
       }
+      /* Pistas: mismo aspecto (fuente, tamaño, alto de línea) que la lista de discos */
       .track {
         display: flex;
-        gap: 12px;
-        padding: 12px 8px;
+        align-items: flex-start;
+        font-size: 1rem;
+        padding: 10px 4px;
         border-bottom: 1px solid #374151;
-      }
-      .track:last-child {
-        border-bottom: none;
       }
       .track .num {
         color: #9ca3af;
-        min-width: 24px;
+        flex: none;
+        min-width: 34px;
+      }
+      .track .txt {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
       }
       #back {
         background: none;
@@ -183,9 +189,27 @@
     <script>
       const discos = [
         {
+          titulo: "Contos en Cantos",
+          artista: "Almudena Janeiro",
+          pistas: [
+            "Paco papán",
+            "Chocolata",
+            "Sal e azucre",
+            "Cocorico",
+            "Titiritesa",
+            "Mariluz Avestruz",
+            "Corre corre cabaciña",
+            "A princesa do Caurel",
+            "O papón",
+            "Loboferoz",
+            "Sígueme",
+            "Rato Tom e Rata Tomasa",
+            "Pio Pio",
+          ],
+        },
+        {
           titulo: "Máis contos en cantos",
           artista: "Almudena Janeiro",
-		  favorito: true,
           pistas: [
             "Chocolata",
             "A mellor sopa do mundo",
@@ -197,29 +221,73 @@
             "Carabuñas",
             "Picurruchos",
             "A princesa do Caurel",
-            "Chega un avión!",
+            "Chega un avión",
             "Corre corre, cabaciña",
-            "Nariz de ouro",
+            "Nariz de Ouro",
           ],
         },
         {
-          titulo: "Te, Chocolate, Cafe",
-          artista: "Golfiños",
-		  favorito: true,
+          titulo: "A Voar",
+          artista: "Ce Orquestra Pantasma",
           pistas: [
-            "Bo día",
-            "Té, chocolate, café",
+            "Xoaninha Sonhadora",
+            "O Avión",
+            "O Burro burrinho",
+            "O Raro Can",
+            "Rosalía do Mar",
+            "O Irmancinho",
+            "O Mar",
+            "A Despedida",
+            "O Tren",
+          ],
+        },
+        {
+          titulo: "Fíos do querer",
+          artista: "Ce Orquestra Pantasma",
+          pistas: [
+            "Adormiñando",
+            "A teta",
+            "Bos días",
+            "Que ricos os bicos",
+            "Mamá",
+            "Papá",
+            "Os abrazos",
+            "Cinco dediños",
+            "Palmiñas",
+            "Cu cú",
+            "Abaneando",
+            "A voar",
+            "Tocototó",
+            "A formiguiña",
+            "Caracoliño caracoleiro",
+            "O barqueiro",
+            "Corre corre",
+            "Onde está o nené",
+            "Se ti te mancas",
+            "Un bico polo aire",
+            "De festa",
+            "Bátelle coa man",
+            "Chao chao",
+            "Durme",
+          ],
+        },
+        {
+          titulo: "Té Chocolate Café",
+          artista: "Golfiños",
+          pistas: [
+            "Bo Día",
+            "Te, Chocolate, Café",
             "Adiviñas",
-            "Peixe salmonete",
-            "Bru bri bré",
-            "Rosiña",
-            "A selva",
+            "O Peixe Salmonete",
+            "Bru Bri Bré",
+            "Os Cabalos De Rosiña",
+            "A Selva",
             "Fíos",
-            "O sorriso de Daniela",
-            "Durme, durme",
+            "O Sorriso De Daniela",
+            "Durme, Durme Negriño",
             "Martes",
-            "Cinco patiños",
-            "A xaneliña",
+            "Cinco Patiños",
+            "A Xaneliña",
             "Aburiño",
           ],
         },
@@ -231,9 +299,9 @@
             "O meu país",
             "Facer unha canción",
             "Nena menciñeira",
-            "Nena botánica",
-            "Aquí en baixo (é todo azul)",
-            "Cri Cri",
+            "Son botánica",
+            "Aquí em baixo (é tudo azul)",
+            "Cri cri",
             "Era festa",
             "Ten o demo",
             "Vou do revés",
@@ -245,24 +313,23 @@
         {
           titulo: "Gatuxo",
           artista: "Magín Blanco",
-		  favorito: true,
           pistas: [
             "Tambor",
-            "Din don",
+            "Din Don",
             "Ven",
-            "Leite con mel",
+            "Leite Con Mel",
             "Doce",
-            "A risa",
+            "A Risa",
             "Gatuxo",
             "Cucú",
             "Auga",
-            "A culler",
+            "A Culler",
             "Xogos",
             "Maxia",
-            "A lúa",
+            "A Lúa",
             "Tacatá",
-            "A caixa",
-            "Anemone de mar",
+            "A Caixa",
+            "Anemone de Mar",
           ],
         },
         {
@@ -276,39 +343,17 @@
             "Meu amor estoupa",
             "María e a poesía",
             "Happy",
-            "O rocanrol dragón",
+            "O rocanrol Dragón",
             "Adiviña",
             "Tris tras tres",
-            "Nomes, verbos e adxetivos",
+            "Nomes, verbos e adxectivos",
             "A nana da avoa",
             "Soñar",
           ],
         },
         {
-          titulo: "Canta o cuco",
-          artista: "Magín B. e Uxía",
-          pistas: [
-            "O río o mar",
-            "Poemiña para namorar unha rosa",
-            "A vaca",
-            "O lar",
-            "O meu cuarto",
-            "A roda roda",
-            "Traballos de todo o ano",
-            "O carro",
-            "A cidade",
-            "O cuco",
-            "Amo esta terra",
-            "Todo me fala de ti",
-            "Dorna",
-            "Panxoliña da neve",
-            "Galiza",
-          ],
-        },
-        {
           titulo: "Cantar e bailar para ser máis feliz",
-          artista: "María Fumaça",
-		  favorito: true,
+          artista: "Magín Blanco e Uxía Senlle (María Fumaça)",
           pistas: [
             "Alegría",
             "Que é o que ten a sopa do Nené",
@@ -337,29 +382,40 @@
           ],
         },
         {
+          titulo: "Canta o Cuco",
+          artista: "Magín Blanco e Uxía Senlle",
+          pistas: [
+            "O río o mar",
+            "Poemiña para namorar unha rosa",
+            "A vaca",
+            "O lar",
+            "O meu cuarto",
+            "A roda roda",
+            "Traballos de todo o ano",
+            "O carro",
+            "A cidade",
+            "O cuco",
+            "Amo esta terra",
+            "Todo me fala de ti",
+            "Dorna",
+            "Panxoliña da neve",
+            "Galiza",
+          ],
+        },
+        {
           titulo: "Bicos de música",
           artista: "Mama Cabra",
           pistas: [
             "Presentación",
             "A miña tía",
             "Alí Babá",
-            "Nós imos cruzar!",
+            "Nós imos cruzar",
             "No baile",
-            "A primavera",
+            "A Primavera",
             "No meu xardín",
-            "O tomate",
+            "O Tomate",
             "Na praia dos lagartos",
             "Bicos de música",
-            "Presentación (instrumental)",
-            "A miña tía (instrumental)",
-            "Alí Babá (instrumental)",
-            "Nós imos cruzar (instrumental)",
-            "No baile (instrumental)",
-            "A primavera (instrumental)",
-            "No meu xardín (instrumental)",
-            "O tomate (instrumental)",
-            "Na praia dos lagartos (instrumental)",
-            "Bicos de música (instrumental)",
           ],
         },
         {
@@ -375,78 +431,66 @@
             "Cantos rodados",
             "Lonxe, ben lonxe",
             "Poema da roupa",
-            "María Manuela",
+            "María manuela",
           ],
         },
         {
           titulo: "Ola, Ola, La",
           artista: "Mama Cabra",
-		  favorito: true,
           pistas: [
             "Ola Paco",
-            "Eu son un artista",
-            "Todo natural",
+            "Eu Son Un Artista",
+            "Todo Natural",
             "Amolado",
             "Imitar",
-            "Unha canción de buscar",
-            "Nadando sen parar",
+            "Unha Canción De Buscar",
+            "Nadando Sen Parar",
             "Excursión",
-            "Imos bailar",
-            "Glu, glu, glu",
-            "As mans",
-            "As mans (Beatvox)",
-            "Ola Paco (instrumental)",
-            "Eu son un artista (instrumental)",
-            "Todo natural (instrumental)",
-            "Amolado (instrumental)",
-            "Imitar (instrumental)",
-            "Unha canción de buscar (instrumental)",
-            "Nadando sen parar (instrumental)",
-            "Excursión (instrumental)",
-            "Imos bailar (instrumental)",
-            "Glu, glu, glu (instrumental)",
-            "As mans (instrumental)",
+            "Imos Bailar",
+            "Glu, Glu, Glu",
+            "As Mans",
+            "As Mans (Beatvox)",
           ],
         },
         {
           titulo: "Xa me tardan",
           artista: "Mama Cabra",
           pistas: [
-            "O cuarto Rei Mago",
-            "Tres Reis en bicicleta",
+            "O cuarto rei mago",
+            "Tres reis en bicicleta",
             "Panxoliña dos ratos",
-            "Cantamos os Reis",
-            "A luz do Nadal",
+            "Cantamos os reis",
+            "A luz do nadal",
             "Xa me tardan",
             "Panxoliña de todo o ano",
             "Na casa da miña avoa",
             "Ano novo con ben veñas",
-            "Rock do bacallau con coliflor",
-            "O zapatiño",
+            "Rock do bacallao con coliflor",
+            "O Zapatiño",
             "Pintan as verbas de paz",
           ],
         },
         {
           titulo: "A Bruxa Discordia",
-          artista: "M.C. e Carmen Gil",
+          artista: "Mama Cabra e Carmen Gil",
           pistas: [
             "Compartir é pan comido",
             "A fada Margarida",
-            "Que guai!",
+            "Que guay",
             "A pomba Mari Paz",
             "Á miña maneira",
             "Do revés",
             "Baile da paz",
-            "Beixo, abrazo e apreixón",
+            "Beixo",
             "A bruxa Carraña",
             "Palabras máxicas",
-            "Mola cantidade!",
+            "Mola cantidade",
             "Mamá cabra",
           ],
         },
         {
           titulo: "Cartas que veñen e van",
-          artista: "M.C. e Susa Herrera",
+          artista: "Mama Cabra e Susa Herrera",
           pistas: [
             "Casimiro, o elefante",
             "De que cor",
@@ -462,42 +506,41 @@
         },
         {
           titulo: "Todos os animais o caixón",
-          artista: "M.C. e Susa Herrera",
+          artista: "Mama Cabra e Susa Herrera",
           pistas: [
-			"Animais polares",
-			"Bichiños pequeniños",
-			"A vida na selva é así",
-			"Sons da granxa",
-			"O boneco de neve feliz",
-			"É a vida do mar",
-			"O zoo dos nenos",
-			"Nadando entre bateas",
-		  ],
+            "Animais polares",
+            "Bichiños pequeniños",
+            "A vida na selva é así",
+            "Sons da granxa",
+            "O boneco de neve feliz",
+            "É a vida do mar",
+            "O zoo dos nenos",
+            "Nadando entre bateas",
+          ],
         },
         {
-          titulo: "Pan de millo",
+          titulo: "Pan de Millo",
           artista: "Migallas",
-          favorito: true,
           pistas: [
-            "Miña ''abuela manuela''",
-            "O piollo e a pulga",
-            "As actividades",
-            "Pan de millo",
-            "Os piratas limpos",
-            "O tiroliro",
-            "Campás pola paz",
-            "Unha vella tiña un can",
-            "Que cousa, cousiña é",
+            "Miña ''Abuela Manuela''",
+            "O Piollo e a Pulga",
+            "As Actividades",
+            "Pan de Millo",
+            "Os Piratas Limpos",
+            "O Tiroliro",
+            "Campás Pola Paz",
+            "Unha Vella Tiña un Can",
+            "Que Cousa, Cousiña é",
             "Pinocho",
-            "O espantallo divertido",
-            "Eu teño un canciño",
+            "O Espantallo Divertido",
+            "Eu Teño un Canciño",
             "Rodari",
-            "O moucho",
+            "O Moucho",
           ],
         },
         {
           titulo: "Músicas para a Semente",
-          artista: "Alberto Maceiras",
+          artista: "Músicas para a Semente",
           pistas: [
             "Fogo Nicolás",
             "As estrelas",
@@ -505,14 +548,14 @@
             "Isca de aí",
             "Canción de Nadal",
             "Pola ponte de San Xoán",
-            "Din din don don",
+            "din din, don don",
             "O favorito",
             "O maio das Sementes",
             "Arrolo",
           ],
         },
         {
-          titulo: "Extra!!!",
+          titulo: "Extra",
           artista: "Paco Nogueiras",
           pistas: [
             "Extra!",
@@ -527,6 +570,41 @@
             "Para ti, parabéns",
             "Móvete",
             "Festa!!!",
+          ],
+        },
+        {
+          titulo: "Son animal",
+          artista: "Paco Nogueiras",
+          pistas: [
+            "Son animal",
+            "Can-can cadelo",
+            "Teño unha vaca",
+            "O burro do tío Manuel",
+            "O gato a miañar",
+            "Como unha cabra",
+            "Galiña, canta e desafina",
+            "Señor porco",
+            "Non me piques",
+            "Movemento parrulo",
+            "A ra saltarica",
+            "Serenata do grilo",
+          ],
+        },
+        {
+          titulo: "Bravas O rexurdir da luz",
+          artista: "Pakolas (A Gramola Gominola)",
+          pistas: [
+            "Megatronca",
+            "Opaca",
+            "Doutora Xalapeño",
+            "Paz",
+            "A Banda Pica Pica",
+            "A Lebre Chouteira",
+            "A Musicana",
+            "Raiola Tarola",
+            "Superlingua",
+            "A Guerreira do Arco da Vella",
+            "Dona Trona",
           ],
         },
         {
@@ -546,25 +624,8 @@
           ],
         },
         {
-          titulo: "Bravas \"O rexurdir da luz\"",
-          artista: "A Gramola Gominola",
-          pistas: [
-            "Megatronca",
-            "Opaca",
-            "Doutora Xalapeño",
-            "Paz",
-            "A Banda Pica Pica",
-            "A Lebre Chouteira",
-            "A Musicana",
-            "Raiola Tarola",
-            "Superlingua",
-            "A Guerreira do Arco da Vella",
-            "Dona Trona",
-          ],
-        },
-        {
           titulo: "Para cantar e bailar",
-          artista: "Luis Prego",
+          artista: "Para cantar e bailar",
           pistas: [
             "O señor da serra",
             "A xiralda",
@@ -593,7 +654,7 @@
         },
         {
           titulo: "Non hai berce coma o colo",
-          artista: "Paulo N. e Magoia B.",
+          artista: "Paulo Nogueira e Magoia Bodega",
           pistas: [
             "Non hai berce coma o colo",
             "Arrolo de Domaio",
@@ -615,7 +676,6 @@
         {
           titulo: "Na punta do pé",
           artista: "Pesdelán",
-		  favorito: true,
           pistas: [
             "O pingacho",
             "Un pasodobre",
@@ -634,7 +694,6 @@
         {
           titulo: "Uxía Lambona e a Banda Molona",
           artista: "Uxía Lambona e a Banda Molona",
-		  favorito: true,
           pistas: [
             "A sinfonía de Uxía",
             "Os Oficios",
@@ -648,7 +707,7 @@
         },
         {
           titulo: "Estamos no verán",
-          artista: "Xoán Curiel e Charo Pita",
+          artista: "X Curiel e Charo Pita",
           pistas: [
             "Estamos no Verán!!",
             "Polo Carreiro",
@@ -665,106 +724,157 @@
           ],
         },
         {
-          titulo: "A cantar con Xabarín Vol. 1",
+          titulo: "Xabarín Club Vol. 1",
           artista: "Xabarín Club",
           pistas: [
-            "Somos do clube da Galega",
-            "Quero xamón!",
-            "Xabarín, xa te vin",
-            "¿A onde vas rapaz?",
-            "Socio, busca un socio",
-            "Non todo é o que parece",
-            "Xuntos e revoltos",
-            "Morcego",
-            "Xa ven o Xabarín",
-            "Non podo parar",
-            "A vida dentro dun pin",
-            "Pero que jallo é!",
-            "Xabarín contra o Doutor No",
-            "Prefiro bailar twist",
-            "Xabarín, Xabarín",
-            "Oda ó futbolín",
-            "Estou na lavadora",
-            "Xogar ó trompo, xogar ás bolas",
-            "Fin de semana",
-            "Vai sendo hora de ir para a casa",
+            "Somos do Clube da Galega",
+            "¡Quero xamón! (M. Costas e Aerolíneas Federales)",
+            "Xabarín, xa te vin (Yelow Pixoliñas)",
+            "¿A onde vas rapaz (Siniestro Total)",
+            "Socio, busca un socio (O Vello Almorth)",
+            "Non todo é o que parece (Aerolíneas Federales)",
+            "Xuntos e revoltos (Korosi Dansas)",
+            "Morcego (La Marabunta)",
+            "Xa ven o Xabarín (Diplomáticos de Monte Alto)",
+            "Non podo parar (As Incribles Pancreas)",
+            "A vida dentro dun pin (Nación Reixa)",
+            "¡Pero que jallo é! (Heredeiros da Crús)",
+            "Xabarín contra o Doutor No (The Killer Barbies)",
+            "Prefiro bailar twist (M. Manquiña)",
+            "Xabarín, Xabarín (La Marabunta)",
+            "Oda ó futbolín (Diplomáticos de Monte Alto)",
+            "Estou na lavadora (O Caimán do Río Tea)",
+            "Xogar ó trompo, xogar ás bolas (Os Bochechiñas)",
+            "Fin de semana (Los Recienes)",
+            "Vai sendo hora de ir para casa",
           ],
         },
         {
-          titulo: "A cantar con Xabarín Vol. 2",
+          titulo: "Xabarín Club Vol. 2",
           artista: "Xabarín Club",
           pistas: [
-            "Satélite Xabarín",
-            "Non teño diñeiro",
-            "O sacristán de Basán",
-            "O home da bicicleta",
-            "O porquiño",
-            "Fixémola boa",
-            "Ei, Xabarín",
-            "Hoxe son un punk",
-            "O can de Xan",
-            "A vida no fuciño",
-            "100% animal",
-            "Pistón",
-            "Vimos do monte",
-            "Os Galisáns",
-            "O que fai falta é amor",
-            "Superheroe",
-            "Capitán Araña",
-            "Andar de can",
-            "Aniversario",
-            "Xabaguai",
-            "¡Qué calor!",
-            "Nunca máis",
-            "Xabarín nas ondas do mar",
-            "Os novos non deben namorarse",
+            "Satélite Xabarín (La Marabunta)",
+            "Non teño diñeiro (Aerolíneas Federales)",
+            "O sacristán de Basán (Os Rastreros)",
+            "O home da bicicleta (Yelow Pixoliñas)",
+            "O porquiño (Heredeiros da Crús)",
+            "Fixémola boa (Rebelde Rojito)",
+            "Ei, Xabarín (O Vello Almorth)",
+            "Hoxe son un punk (Siniestro Total)",
+            "O can de Xan (Skupe Skapa)",
+            "A vida no fuciño (Nación Reixa)",
+            "100% animal (Víctor Coyote)",
+            "Pistón (Tasmanian Devils)",
+            "Vimos do monte (Apanda Rapaz)",
+            "Os galisáns (Korosi Dansas)",
+            "O que fai falta é amor (Los Feliz)",
+            "Superheroi (Blood Filloas)",
+            "Capitán Araña (Def Con Dos)",
+            "Andar de can (Los Creepers)",
+            "Aniversario (As Incribles Páncreas)",
+            "Xabaguai (Manqui, Xabarín e Siniestro Total)",
+            "¡Que calor! (Aerolíneas Federales)",
+            "Nunca máis (Ana Suárez)",
+            "Xabarín nas ondas do mar (Los Limones)",
+            "Os novos non deben de namorarse (Maestro Reverendo Orquesta Antabús)",
           ],
         },
         {
-          titulo: "A cantar con Xabarín Vol. 3",
+          titulo: "Xabarín Club Vol. 3",
           artista: "Xabarín Club",
           pistas: [
-            "Milladorio e Pilocha - Se ti vira",
-            "Gaiteiros de Lisboa - Chula gaite",
-            "Berrogüetto - O sacauntos",
-            "Ne Ladeiras - ¡Viva a musica!",
-            "Uxia - As fadas que te faden",
-            "Maestro Reverendo Orquesta Antabu",
-            "Chouteira - O jai-jai",
-            "Diplomaticos de Monte Alto e M. P",
-            "Na Lua - Noite de cans",
-            "Quinta do Bill - Voa, voa",
-            "Vitorino - Lua nacente",
-            "Fia na roca e Tucho 'Heredeiros'",
-            "Sergio Godinho - Pois e a vida",
-            "Tito Paris - Loucuras",
-            "Los Dore - O nenino negro",
-            "Emilio Cao - Maldita cidade",
+            "Se ti viras (Milladorio e Pilocha)",
+            "Chula gaiteira (Gaiteiros de Lisboa)",
+            "O sacauntos (Berrogüetto)",
+            "¡Viva a música! (Né Ladeiras)",
+            "As fadas que te faden (Uxía)",
+            "Carmiña Vacaloura (Maestro Reverendo Orquesta Antabús)",
+            "O jai-jai (Chouteira)",
+            "Nordés (Diplomáticos de Monte Alto e M. Peón)",
+            "Noite de cans (Na Lúa)",
+            "Voa, voa (Quinta do Bill)",
+            "Lúa nacente (Vitorino)",
+            "Danza dos xabaríns (Fía na roca e Tucho 'Heredeiros')",
+            "Pois é a vida (Sergio Godinho)",
+            "Loucuras (Tito París)",
+            "O neniño negro (Los Doré)",
+            "Maldita cidade (Emilio Cao)",
             "Manda truco",
           ],
         },
         {
-          titulo: "A cantar con Xabarín Vol. 4",
+          titulo: "Xabarín Club Vol. 4",
           artista: "Xabarín Club",
           pistas: [
-            "La Marabunta - Inmersion",
-            "O Caiman do Rio Tea - Ven a baila",
-            "Xutos e Pontapes - Naquel bar",
-            "Pussycats - Non me amole",
-            "Despe e siga - Astro da bola",
-            "Kussondulola - Tase ben na radio",
-            "Victor Coyote - Pode ser....",
-            "Heredeiros da Crus - iscalle lura",
-            "Rui Veloso - A invencion do canto",
-            "Nacion Reixa - Loba, lava, luva",
-            "Sitiados - Ai ven ela",
-            "The Killer Barbies - Spiderman",
-            "As Amarguinhas - Video-clip",
-            "Andre Cabaço - Varina maxica",
-            "GNR - Corpos",
-            "O Vello Almorth - Lucia",
-            "Siniestro Total - O que ten cu, t",
+            "Inmersión (La Marabunta)",
+            "Ven a bailar (O Caimán do Río Tea)",
+            "Naquel bar (Xutos e Pontapés)",
+            "Non me amole (Pussycats)",
+            "Astro da bóla (Despe e siga)",
+            "Táse ben na radio (Kussondulola)",
+            "Pode ser... (Víctor Coyote)",
+            "Íscalle lura (Heredeiros da Crús)",
+            "A invención do canto (Rui Veloso)",
+            "Loba, lava, luva (Nación Reixa)",
+            "Aí ven ela (Sitiados)",
+            "Spiderman (The Killer Barbies)",
+            "Vídeo-clip (As Amarguinhas)",
+            "Variña máxica (André Cabaço)",
+            "Corpos (GNR)",
+            "Lucía (O Vello Almorth)",
+            "O que ten cú, ten medo (Siniestro Total)",
             "¡Inspector Tome!",
+          ],
+        },
+        {
+          titulo: "Instrumentais",
+          artista: "Instrumentais",
+          pistas: [
+            "Bicos de música - Presentación KAR",
+            "Bicos de música - A miña tía KAR",
+            "Bicos de música - Alí Babá KAR",
+            "Bicos de música - Nós imos cruzar KAR",
+            "Bicos de música - No baile KAR",
+            "Bicos de música - A Primavera KAR",
+            "Bicos de música - No meu xardín KAR",
+            "Bicos de música - O Tomate KAR",
+            "Bicos de música - Na praia dos lagartos KAR",
+            "Bicos de música - Bicos de música KAR",
+            "Cantos Rodados - Pola unha media lúa (Instrumental)",
+            "Cantos Rodados - Timoteo (Instrumental)",
+            "Cantos Rodados - Nunca reparas en min (Instrumental)",
+            "Cantos Rodados - Polas ruas (Instrumental)",
+            "Cantos Rodados - Un longueirón (Instrumental)",
+            "Cantos Rodados - Peixes, moluscos e crustáceos (Instrumental)",
+            "Cantos Rodados - Cantos rodados (Instrumental)",
+            "Cantos Rodados - Lonxe, ben lonxe (Instrumental)",
+            "Cantos Rodados - Poema da roupa (Instrumental)",
+            "Cantos Rodados - María manuela (Instrumental)",
+            "Ola, Ola, La! - Ola Paco (Instrumental)",
+            "Ola, Ola, La! - Eu Son Un Artista (Instrumental)",
+            "Ola, Ola, La! - Todo Natural (Instrumental)",
+            "Ola, Ola, La! - Amolado (Instrumental)",
+            "Ola, Ola, La! - Imitar (Instrumental)",
+            "Ola, Ola, La! - Unha Canción De Buscar (Instrumental)",
+            "Ola, Ola, La! - Nadando Sen Parar (Instrumental)",
+            "Ola, Ola, La! - Excursión (Instrumental)",
+            "Ola, Ola, La! - Imos Bailar (Instrumental)",
+            "Ola, Ola, La! - Glu, Glu, Glu (Instrumental)",
+            "Ola, Ola, La! - As Mans (Instrumental)",
+            "Cartas que veñen e van - Casimiro, o elefante",
+            "Cartas que veñen e van - De que cor",
+            "Cartas que veñen e van - Coñezo un gatiño",
+            "Cartas que veñen e van - A cor do oso polar",
+            "Cartas que veñen e van - Buscando a Papá Noel",
+            "Cartas que veñen e van - Lobiño",
+            "Cartas que veñen e van - O polo Pepe",
+            "Cartas que veñen e van - Pobre Sofía",
+            "Cartas que veñen e van - A ratiña curiosa",
+            "Cartas que veñen e van - Mira, mira",
+            "Na punta do pé - A caminho de Viseu (Instrumental)",
+            "Na punta do pé - A pulga na palla (Instrumental)",
+            "Na punta do pé - O garutiño (Instrumental)",
+            "Na punta do pé - O xogo da carrasquiña (Instrumental)",
           ],
         },
       ];
@@ -820,13 +930,14 @@
         let visibles = 0;
 
         discos.forEach((disco, i) => {
-          let pistaCoincidente = null;
+          // Índices de todas las pistas que coinciden con la búsqueda
+          const pistasCoincidentes = [];
           if (q) {
             const enDisco = normalizar(disco.artista + " " + disco.titulo).includes(q);
-            if (!enDisco) {
-              pistaCoincidente = disco.pistas.find((p) => normalizar(p).includes(q));
-              if (!pistaCoincidente) return;
-            }
+            disco.pistas.forEach((p, n) => {
+              if (normalizar(p).includes(q)) pistasCoincidentes.push(n);
+            });
+            if (!enDisco && pistasCoincidentes.length === 0) return;
           }
 
           visibles++;
@@ -852,12 +963,13 @@
           nombre.appendChild(tit);
           txt.appendChild(nombre);
 
-          if (pistaCoincidente) {
+          pistasCoincidentes.forEach((n) => {
             const hint = document.createElement("span");
             hint.className = "hint";
-            hint.textContent = "Pista: " + pistaCoincidente;
+            hint.textContent =
+              "Pista " + String(n + 1).padStart(2, "0") + ": " + disco.pistas[n];
             txt.appendChild(hint);
-          }
+          });
           btn.appendChild(txt);
 
           btn.onclick = () => mostrarDisco(i);
@@ -867,8 +979,11 @@
         sinResultados.classList.toggle("hidden", visibles > 0);
       }
 
+      let scrollLista = 0; // posición de la lista de discos al entrar en un disco
+
       function mostrarDisco(i) {
         const disco = discos[i];
+        scrollLista = window.scrollY;
         document.getElementById("album-title").textContent = disco.titulo;
         document.getElementById("album-title").classList.toggle("fav", !!disco.favorito);
         const tracks = document.getElementById("tracks");
@@ -878,8 +993,9 @@
           row.className = "track";
           const spanNum = document.createElement("span");
           spanNum.className = "num";
-          spanNum.textContent = n + 1;
+          spanNum.textContent = String(n + 1).padStart(2, "0");
           const spanTxt = document.createElement("span");
+          spanTxt.className = "txt";
           spanTxt.textContent = p;
           row.appendChild(spanNum);
           row.appendChild(spanTxt);
@@ -893,6 +1009,7 @@
       document.getElementById("back").onclick = () => {
         detalle.classList.add("hidden");
         principal.classList.remove("hidden");
+        window.scrollTo(0, scrollLista);
       };
 
       buscar.addEventListener("input", pintarLista);
